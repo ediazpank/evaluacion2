@@ -27,7 +27,7 @@ body {
 }
 .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
 .brand { color: #fff; font-weight: 800; font-size: 1.2rem; text-decoration: none; display: flex; gap: 10px; align-items: center; }
-.brand-mark { width: 14px; height: 14px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 16px 4px rgba(252, 163, 17, .6); }
+.brand-logo { width: 44px; height: 44px; display: block; }
 .nav nav a { color: #c9d6ea; text-decoration: none; margin-left: 22px; font-weight: 500; }
 .nav nav a:hover { color: var(--amber); }
 
