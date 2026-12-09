@@ -1,0 +1,23 @@
+{
+  "name": "el-faro-digital",
+  "version": "1.0.0",
+  "description": "Landing de El Faro Digital - Evaluación 2, Computación en la Nube (Grupo 10)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "audit": "npm audit --audit-level=high"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Faro Digital · Noticias que iluminan</title>
+  <meta name="description" content="El Faro Digital, diario en línea: noticias de Chile y el mundo, al instante y sin caídas.">
+  <meta name="app-version" content="__APP_VERSION__">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗼</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span>El Faro Digital</a>
+      <nav aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#cifras">Cifras</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <p class="eyebrow">Diario en línea · Chile</p>
+        <h1>Noticias que iluminan,<br>incluso cuando todos quieren leerlas a la vez.</h1>
+        <p class="lead">
+          En El Faro Digital informamos al instante y sin caídas. Nuestra plataforma en la nube
+          sirve cada noticia desde el punto más cercano al lector, para que el sitio siga en pie
+          cuando una noticia de último minuto multiplica las visitas.
+        </p>
+        <a class="btn" href="#contacto">Suscríbete gratis</a>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <h2>Servicios</h2>
+        <div id="services" class="grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="cifras" class="section alt">
+      <div class="container">
+        <h2>El Faro en cifras</h2>
+        <div id="stats" class="stats"></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container contact">
+        <div>
+          <h2>Contacto</h2>
+          <p>¿Tienes una denuncia, una pregunta o quieres recibir el boletín de la mañana? Escríbenos.</p>
+          <p><strong>Correo:</strong> <a href="mailto:contacto@elfarodigital.cl">contacto@elfarodigital.cl</a><br>
+             <strong>Redacción:</strong> Santiago, Chile</p>
+        </div>
+        <form id="newsletter" novalidate>
+          <label for="email">Suscríbete al boletín</label>
+          <input id="email" name="email" type="email" placeholder="tu@correo.cl" autocomplete="email" required>
+          <button class="btn" type="submit">Suscribirme</button>
+          <p id="form-msg" class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© El Faro Digital · Grupo 10 · INFO8002 Computación en la Nube · UTEM</span>
+      <span class="version">Versión desplegada: <code id="app-version">__APP_VERSION__</code></span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
