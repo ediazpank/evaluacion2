@@ -1,0 +1,81 @@
+# Despliegue continuo: al hacer merge en main se publica en producción (Vercel)
+# y luego se verifica que la URL pública responde con la nueva versión.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.PROD_URL }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalación reproducible
+        run: npm ci
+      - name: Build con la versión del commit
+        run: npm run build
+        env:
+          APP_COMMIT: ${{ github.sha }}
+      - name: Publicar en Vercel (producción)
+        run: npx --yes vercel@latest deploy dist --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"
+
+  verify:
+    name: verify
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar que producción responde con la nueva versión
+        env:
+          PROD_URL: ${{ vars.PROD_URL }}
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          echo "Esperando ${SHORT_SHA} en ${PROD_URL}"
+          for i in $(seq 1 12); do
+            BODY=$(curl -fsS "${PROD_URL}/version.json?t=$(date +%s)" || true)
+            echo "Intento ${i}: ${BODY}"
+            if echo "${BODY}" | grep -q "${SHORT_SHA}"; then
+              curl -fsS -o /dev/null -w "HTTP %{http_code} en %{time_total}s\n" "${PROD_URL}/"
+              echo "Producción OK con la versión ${SHORT_SHA}"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "La URL no muestra la versión ${SHORT_SHA}"
+          exit 1
+
+  publish-image:
+    name: publish-image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Login en GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build y push de la imagen
+        run: |
+          IMAGE="ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')"
+          docker build --build-arg APP_COMMIT=${{ github.sha }} -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
