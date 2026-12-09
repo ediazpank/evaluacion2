@@ -1,0 +1,6 @@
+services:
+  landing:
+    build: .
+    image: el-faro-digital:local
+    ports:
+      - "8080:8080"

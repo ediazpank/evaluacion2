@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+.git
+.github
+.vercel
+.env
+*.log
+Dockerfile
+docker-compose.yml
+README.md
+docs
