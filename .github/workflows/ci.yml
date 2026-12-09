@@ -1,0 +1,74 @@
+# Integración continua: corre en cada pull request hacia main.
+# Si cualquiera de estos jobs falla, la protección de main bloquea el merge.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalación reproducible
+        run: npm ci
+      - name: Linter (ESLint)
+        run: npm run lint
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalación reproducible
+        run: npm ci
+      - name: Pruebas automatizadas (Vitest)
+        run: npm test
+
+  audit:
+    name: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalación reproducible
+        run: npm ci
+      - name: Auditoría de dependencias (falla con altas o críticas)
+        run: npm audit --audit-level=high
+
+  docker-build:
+    name: docker-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build de la imagen Docker
+        run: docker build --build-arg APP_COMMIT=${{ github.sha }} -t el-faro-digital:ci .
+      - name: Prueba de humo del contenedor
+        run: |
+          docker run -d --name landing -p 8080:8080 el-faro-digital:ci
+          for i in $(seq 1 10); do curl -fsS http://localhost:8080/healthz && break; sleep 1; done
+          curl -fsS http://localhost:8080/ | grep -q "El Faro Digital"
+          echo "Usuario del contenedor: $(docker exec landing id -u)"
+          test "$(docker exec landing id -u)" != "0"
+          docker image ls el-faro-digital:ci
