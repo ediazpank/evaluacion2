@@ -143,7 +143,8 @@ En la evaluación 1 propusimos para El Faro Digital una arquitectura en AWS (us-
 | ALB | No aplica | Sin tareas de Fargate no hay nada que balancear |
 | RDS MySQL Multi-AZ | No aplica | La landing no guarda datos (el CMS completo queda fuera del alcance) |
 | Route 53 + ACM | Dominio `*.vercel.app` con certificado automático | Costo cero y sin configurar DNS |
-| USD 559,71/mes | **USD 0/mes** (Vercel Hobby, GitHub Actions y ghcr.io gratis en repos públicos) | La pauta pide usar capas gratuitas |
+
+| USD 559,71/mes (el diario completo) | **USD 0/mes** (solo esta landing: Vercel Hobby, GitHub Actions y ghcr.io gratis en repos públicos) | No son costos comparables: la evaluación 1 dimensiona el diario real; esta entrega es solo la landing y usa capas gratuitas, como pide la pauta |
 
 Las diferencias se justifican por **costo** (sin cuenta de AWS ni riesgo de cobro), **tiempo** (deploy en menos de 2 minutos, cabe en la demo) y **alcance** (solo la landing). Lo que se mantiene es lo portable: en la evaluación 1 elegimos Docker justamente por portabilidad, y el Dockerfile de este repositorio es la misma imagen que correría en ECS Fargate si el diario creciera.
 

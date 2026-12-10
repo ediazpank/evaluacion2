@@ -29,6 +29,18 @@ export function serviceCard({ icon, title, description }) {
   );
 }
 
+/** Genera la tarjeta de una noticia, con un botón para abrir el detalle. */
+export function newsCard({ id, category, title, summary }) {
+  return (
+    '<article class="news-card">' +
+    `<p class="news-category">${escapeHtml(category)}</p>` +
+    `<h3>${escapeHtml(title)}</h3>` +
+    `<p>${escapeHtml(summary)}</p>` +
+    `<button class="news-more" type="button" data-news-id="${escapeHtml(id)}">Leer más</button>` +
+    '</article>'
+  );
+}
+
 export function escapeHtml(text) {
   return String(text)
     .replaceAll('&', '&amp;')

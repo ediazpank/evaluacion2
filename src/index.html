@@ -6,14 +6,15 @@
   <title>El Faro Digital · Noticias que iluminan</title>
   <meta name="description" content="El Faro Digital, diario en línea: noticias de Chile y el mundo, al instante y sin caídas.">
   <meta name="app-version" content="__APP_VERSION__">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗼</text></svg>">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span>El Faro Digital</a>
+      <a class="brand" href="#inicio"><img class="brand-logo" src="logo.svg" alt="" width="44" height="44">El Faro Digital</a>
       <nav aria-label="Principal">
+        <a href="#noticias">Noticias</a>
         <a href="#servicios">Servicios</a>
         <a href="#cifras">Cifras</a>
         <a href="#contacto">Contacto</a>
@@ -32,6 +33,14 @@
           cuando una noticia de último minuto multiplica las visitas.
         </p>
         <a class="btn" href="#contacto">Suscríbete gratis</a>
+      </div>
+    </section>
+
+    <section id="noticias" class="section">
+      <div class="container">
+        <h2>Noticias destacadas</h2>
+        <div id="news" class="grid news-grid"></div>
+        <p class="news-note">Noticias de ejemplo para la demostración del proyecto.</p>
       </div>
     </section>
 
@@ -73,6 +82,13 @@
       <span class="version">Versión desplegada: <code id="app-version">__APP_VERSION__</code></span>
     </div>
   </footer>
+
+  <dialog id="news-dialog" class="news-dialog" aria-labelledby="news-dialog-title">
+    <p class="news-category"></p>
+    <h3 id="news-dialog-title"></h3>
+    <div class="news-body"></div>
+    <button class="btn news-close" type="button">Cerrar</button>
+  </dialog>
 
   <script type="module" src="js/main.js"></script>
 </body>
