@@ -27,7 +27,7 @@ export const stats = [
   { value: '1 M', label: 'visitas al mes' },
   { value: '90 %', label: 'de lecturas servidas desde la caché del CDN' },
   { value: '99,9 %', label: 'de disponibilidad objetivo' },
-  { value: '24/7', label: 'redacción en línea' },
+  { value: '×10', label: 'peak de visitas soportado' },
 ];
 
 // Noticias de ejemplo para la demostración (contenido ficticio del diario).
