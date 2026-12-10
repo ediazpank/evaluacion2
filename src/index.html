@@ -23,6 +23,28 @@
   </header>
 
   <main>
+    <!-- Feature dummy de la demo en vivo: Grupo 10, 10 de diciembre de 2026 -->
+    <style>
+      .live-demo { background: linear-gradient(120deg, #b42318 0%, #e8590c 50%, #fca311 100%); color: #fff; text-align: center; padding: 48px 24px; }
+      .live-demo .live-pill { display: inline-flex; align-items: center; gap: 10px; background: rgba(0,0,0,.25); border-radius: 999px; padding: 8px 22px; font-weight: 800; letter-spacing: .2em; font-size: .95rem; }
+      .live-demo .live-dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; animation: live-blink 1.2s ease-in-out infinite alternate; }
+      .live-demo h2 { margin: 18px 0 8px; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.1; color: #fff; }
+      .live-demo p { margin: 0 auto; max-width: 760px; font-size: 1.2rem; opacity: .95; }
+      .live-demo .live-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+      .live-demo .live-steps span { background: #fff; color: #b42318; border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+      @keyframes live-blink { from { opacity: 1; } to { opacity: .25; } }
+    </style>
+    <section class="live-demo" aria-label="Demostración en vivo">
+      <span class="live-pill"><span class="live-dot"></span>EN VIVO</span>
+      <h2>¡Este cambio llegó a producción en vivo!</h2>
+      <p>Demostración CI/CD del Grupo 10 · 10 de diciembre de 2026</p>
+      <div class="live-steps">
+        <span>1 · Pull request</span>
+        <span>2 · 4 checks en verde</span>
+        <span>3 · Aprobación</span>
+        <span>4 · Merge y deploy</span>
+      </div>
+    </section>
     <section id="inicio" class="hero">
       <div class="container">
         <p class="eyebrow">Diario en línea · Chile</p>
