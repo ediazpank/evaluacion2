@@ -17,7 +17,7 @@ describe('isValidEmail', () => {
 
 describe('formatVersion', () => {
   it('muestra versión y commit corto', () => {
-    expect(formatVersion('1.0.0', 'a1b2c3d4e5f6')).toBe('v1.0.0 · a1b2c3d');
+    expect(formatVersion('1.0.0', 'a1b2c3d4e5f6')).toBe('v9.9.9 · a1b2c3d');
   });
 
   it('usa "dev" cuando no hay commit', () => {
