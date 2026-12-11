@@ -1,5 +1,5 @@
 # ---------- Etapa 1: build (Node) ----------
-FROM node:22-alpine AS build
+FROM node:99-alpine AS build
 WORKDIR /app
 # Primero solo los manifiestos para aprovechar la caché de capas
 COPY package.json package-lock.json ./
